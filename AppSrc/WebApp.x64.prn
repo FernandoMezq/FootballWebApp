@@ -1,5 +1,5 @@
 Compiling Program: D:\ProyectosGit\FootballWebApp\AppSrc\WebApp.src
-Memory Available: 40196284416
+Memory Available: 39307091968
 1>Use AllWebAppClasses.pkg
 Using pre-compiled package ALLWEBAPPCLASSES.PKG
 Including file: AllWebAppClasses.x64.pkd    (D:\dataflex\Pkg\AllWebAppClasses.x64.pkd)
@@ -1827,6 +1827,7 @@ Including file: jugador.fd    (D:\ProyectosGit\FootballWebApp\DDSrc\jugador.fd)
 37637>>>>>>>Use cequipoDataDictionary.dd
 37637>>>>>>>Use cWebList.pkg
 37637>>>>>>>Use cWebColumn.pkg
+37637>>>>>>>Use cWebButton.pkg
 37637>>>>>>>
 37637>>>>>>>Object oLigaZoom is a cWebView
 37639>>>>>>>    Set piColumnCount to 12
@@ -1885,41 +1886,42 @@ Including file: jugador.fd    (D:\ProyectosGit\FootballWebApp\DDSrc\jugador.fd)
 37690>>>>>>>            Set psLabel to "Equipos"
 37691>>>>>>>        End_Object 
 37692>>>>>>>
-37692>>>>>>>    Object oWebList1 is a cWebList
-37694>>>>>>>        Set Server to oequipo_DD
-37695>>>>>>>        Set pbShowHeader to True
-37696>>>>>>>
-37696>>>>>>>            Object oEquipoNombre is a cWebColumn
-37698>>>>>>>            Entry_Item equipo.Nombre
-37699>>>>>>>                Set psCaption to "Equipo"
-37700>>>>>>>                Set piWidth to 300
-37701>>>>>>>            End_Object
-37702>>>>>>>        
-37702>>>>>>>    End_Object
-37703>>>>>>>End_Object
-37704>>>>>>>
-37704>>>>>>>    Object oActionGroup is a cWebMenuGroup
-37706>>>>>>>
-37706>>>>>>>        Object oSaveBtn is a cWebMenuItem
-37708>>>>>>>            Set psCSSClass to "WebSaveMenuItem"
-37709>>>>>>>            Set psCaption to "Save"
-37710>>>>>>>
-37710>>>>>>>            Procedure OnClick
-37713>>>>>>>                Send Request_Save
-37714>>>>>>>            End_Procedure
-37715>>>>>>>
-37715>>>>>>>        End_Object 
-37716>>>>>>>        
-37716>>>>>>>       Object oEquiposBtn is a cWebMenuItem
-37718>>>>>>>    Set psCaption to "Equipos"
-37719>>>>>>>    Set peActionDisplay to adMenu
+37692>>>>>>>        Object oEquiposBtn is a cWebButton
+37694>>>>>>>            Set piColumnSpan to 0
+37695>>>>>>>            Set psCaption to "Equipos"
+37696>>>>>>>        WebRegisterPath ntNavigateForward oEquipoSelect
+37702>>>>>>>
+37702>>>>>>>            Procedure OnClick
+37705>>>>>>>                Send NavigatePath
+37706>>>>>>>            End_Procedure
+37707>>>>>>>        End_Object
+37708>>>>>>>
+37708>>>>>>>    Object oWebList1 is a cWebList
+37710>>>>>>>        Set Server to oequipo_DD
+37711>>>>>>>        Set pbShowHeader to True
+37712>>>>>>>
+37712>>>>>>>            Object oEquipoNombre is a cWebColumn
+37714>>>>>>>            Entry_Item equipo.Nombre
+37715>>>>>>>                Set psCaption to "Equipo"
+37716>>>>>>>                Set piWidth to 300
+37717>>>>>>>            End_Object
+37718>>>>>>>        
+37718>>>>>>>    End_Object
+37719>>>>>>>End_Object
 37720>>>>>>>
-37720>>>>>>>    WebRegisterPath ntNavigateForward oEquipoSelect
+37720>>>>>>>    Object oActionGroup is a cWebMenuGroup
+37722>>>>>>>
+37722>>>>>>>        Object oSaveBtn is a cWebMenuItem
+37724>>>>>>>            Set psCSSClass to "WebSaveMenuItem"
+37725>>>>>>>            Set psCaption to "Save"
 37726>>>>>>>
-37726>>>>>>>    Procedure OnClick
-37729>>>>>>>        Send NavigatePath
-37730>>>>>>>    End_Procedure
-37731>>>>>>>End_Object
+37726>>>>>>>            Procedure OnClick
+37729>>>>>>>                Send Request_Save
+37730>>>>>>>            End_Procedure
+37731>>>>>>>
+37731>>>>>>>        End_Object 
+37732>>>>>>>        
+37732>>>>>>>       
 37732>>>>>>>       
 37732>>>>>>>        Object oEditBtn is a cWebMenuItem
 37734>>>>>>>            Set psCSSClass to "WebEditMenuItem"
@@ -4061,7 +4063,7 @@ Including file: EntrenadorSelect.wo    (D:\ProyectosGit\FootballWebApp\AppSrc\En
 39558>Send StartWebApp of oWebApp
 39559>
 Summary
-Memory Available: 40127975424
+Memory Available: 39301464064
 Total Warnings : 0
 Total Errors   : 0
 Total Symbols  : 25683

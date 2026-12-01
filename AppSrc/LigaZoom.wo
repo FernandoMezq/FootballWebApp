@@ -13,6 +13,7 @@ Use cligaDataDictionary.dd
 Use cequipoDataDictionary.dd
 Use cWebList.pkg
 Use cWebColumn.pkg
+Use cWebButton.pkg
 
 Object oLigaZoom is a cWebView
     Set piColumnCount to 12
@@ -71,6 +72,16 @@ Object oLigaZoom is a cWebView
             Set psLabel to "Equipos"
         End_Object 
 
+        Object oEquiposBtn is a cWebButton
+            Set piColumnSpan to 0
+            Set psCaption to "Equipos"
+        WebRegisterPath ntNavigateForward oEquipoSelect
+
+            Procedure OnClick
+                Send NavigatePath
+            End_Procedure
+        End_Object
+
     Object oWebList1 is a cWebList
         Set Server to oequipo_DD
         Set pbShowHeader to True
@@ -96,16 +107,7 @@ End_Object
 
         End_Object 
         
-       Object oEquiposBtn is a cWebMenuItem
-    Set psCaption to "Equipos"
-    Set peActionDisplay to adMenu
-
-    WebRegisterPath ntNavigateForward oEquipoSelect
-
-    Procedure OnClick
-        Send NavigatePath
-    End_Procedure
-End_Object
+       
        
         Object oEditBtn is a cWebMenuItem
             Set psCSSClass to "WebEditMenuItem"
