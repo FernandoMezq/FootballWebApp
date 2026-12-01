@@ -11,6 +11,7 @@ Use cWebForm.pkg
 Use cligaDataDictionary.dd
 Use cequipoDataDictionary.dd
 Use centrenadorDataDictionary.dd
+Use cWebButton.pkg
 
 Object oEntrenadorZoom is a cWebView
     Set piColumnCount to 12
@@ -86,6 +87,18 @@ Object oEntrenadorZoom is a cWebView
             Set peLabelPosition to lpTop
             Set psLabel to "EquipoID"
     End_Object
+
+    Object oDespedirBtn is a cWebButton
+        Set piColumnSpan to 0
+        Set psCaption to "Despedir"
+    
+        Procedure OnClick
+        Send ChangeEditMode True
+        Send Clear of oequipo_DD
+        Set Field_Changed_Value of oentrenador_DD Field entrenador.EquipoID to 0
+        Send Request_Save
+          End_Procedure
+    End_Object
         
         
     End_Object 
@@ -136,18 +149,7 @@ Object oEntrenadorZoom is a cWebView
 
         End_Object
         
-       Object oDespedirBtn is a cWebMenuItem
-    Set psCaption to "Despedir"
-    Set peActionDisplay to adActionBar
-    Set psCSSClass to "WebDeleteMenuItem"
-
-    Procedure OnClick
-        Send ChangeEditMode True
-        Send Clear of oequipo_DD
-        Set Field_Changed_Value of oentrenador_DD Field entrenador.EquipoID to 0
-        Send Request_Save
-    End_Procedure
-End_Object
+      
         
     End_Object 
 
