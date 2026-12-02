@@ -46,102 +46,6 @@ Object oJugadorPosicionSelect is a cWebView
     Set Main_DD To ojugadorposicion_DD
     Set Server  To ojugadorposicion_DD
 
-
-    Object oList is a cWebList
-        Set piColumnSpan to 0
-        Set psCSSClass to "MobileList"
-        Set pbServerOnRowClick to True
-        Set pbFillHeight to True
-        Set pbShowHeader to False
-        Set piSortColumn to 0
-
-        Object ojugadorposicionID is a cWebColumn
-            Entry_Item jugadorposicion.ID
-            Set psCaption to "jugadorposicion.ID"
-            Set piWidth to 100
-        End_Object 
-
-        Object oposicionNombre is a cWebColumn
-            Entry_Item posicion.Nombre
-            Set psCaption to "posicion.Nombre"
-            Set piWidth to 500
-        End_Object 
-
-        Object ojugadorNombre is a cWebColumn
-            Entry_Item jugador.Nombre
-            Set psCaption to "jugador.Nombre"
-            Set piWidth to 600
-        End_Object 
-
-        Object ojugadorApellido is a cWebColumn
-            Entry_Item jugador.Apellido
-            Set psCaption to "jugador.Apellido"
-            Set piWidth to 600
-        End_Object 
-
-        Object oequipoNombre is a cWebColumn
-            Entry_Item equipo.Nombre
-            Set psCaption to "equipo.Nombre"
-            Set piWidth to 1201
-        End_Object 
-
-        Object oDetailButton is a cWebColumnButton
-            Set psCaption to "btn"
-            Set piWidth to 45
-            Set pbFixedWidth to True
-            Set pbResizable to False
-            Set piListRowSpan to 1
-            Set psBtnCssClass to "WebButtonIcon WebIcon_Info"
-            Set peAlign to alignRight
-
-            WebRegisterPath ntNavigateForward oJugadorPosicionZoom
-
-            Procedure OnClick
-                Send NavigatePath
-            End_Procedure
-
-            Procedure OnGetNavigateForwardData tWebNavigateData ByRef NavigateData Handle hoToView
-                Move True to NavigateData.bReadOnly
-            End_Procedure
-
-        End_Object 
-
-// ToDo: Fill in the from-parent child Select view object name for navigate forward
-//        WebRegisterPath ntNavigateForward oSelectView
-
-        Procedure OnRowClick String sRowId
-            tWebNavigateData NavigateData
-            Get GetNavigateData to NavigateData
-
-            Case Begin
-                Case (NavigateData.eNavigateType = nfFromParent)
-// ToDo: Fill in the from-parent child Select view object name for navigate forward
-Error DFERR_PROGRAM "NavigateForward to this from-parent child Select view not yet defined"
-//                    Send NavigateForward of oSelectView Self
-                    Case Break
-
-                Case (NavigateData.eNavigateType = nfFromChild)
-                    Send NavigateClose Self
-                    Case Break
-
-                Case (NavigateData.eNavigateType = nfFromMain)
-                    Send NavigateClose Self
-                    Case Break
-
-                Case Else // must be nfUndefined
-// ToDo: Fill in the from-parent child Select view object name for navigate forward
-Error DFERR_PROGRAM "NavigateForward to this from-parent child Select view not yet defined"
-//                    Send NavigateForward of oSelectView Self
-
-            Case End
-        End_Procedure
-
-        Procedure OnGetNavigateForwardData tWebNavigateData ByRef NavigateData Handle hoToView
-            Move True to NavigateData.bReadOnly
-        End_Procedure
-
-    End_Object 
-
     Object oActionGroup is a cWebMenuGroup
 
         Object oSearch is a cWebMenuItem
@@ -195,6 +99,24 @@ Error DFERR_PROGRAM "NavigateForward to this from-parent child Select view not y
         Case End
 
     End_Procedure
+
+    Object oPosicionesTotales_List is a cWebList
+        Set piColumnSpan to 4
+        Set piColumnIndex to 0
+        Object oWebColumn1 is a cWebColumn
+            Set psCaption to "Posiciones Totales"
+            Set piWidth to 50
+        End_Object
+    End_Object
+
+    Object oPosicionesJugador_List is a cWebList
+        Set piColumnSpan to 4
+        Set piColumnIndex to 6
+        Object oWebColumn2 is a cWebColumn
+            Set psCaption to "Posiciones Jugador"
+            Set piWidth to 50
+        End_Object
+    End_Object
 
 
 End_Object 
