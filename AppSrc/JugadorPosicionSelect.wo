@@ -41,7 +41,7 @@ Object oJugadorPosicionSelect is a cWebView
 
     Object ojugadorposicion_DD is a cjugadorposicionDataDictionary
         Set DDO_Server To ojugador_DD
-        Set DDO_Server To oposicion_DD
+        Set DDO_Server to oposicion_DD
     End_Object 
 
     Set Main_DD To ojugadorposicion_DD
@@ -93,8 +93,41 @@ Object oJugadorPosicionSelect is a cWebView
         Set piColumnIndex to 5
         Set piColumnSpan  to 1
         Procedure OnClick
-        End_Procedure
-    End_Object
+             String sCurRi
+             RowID riCurRi
+             Integer iPosicionID iJugadorID
+             Boolean bFound
+
+            Get Field_Current_Value of oposicion_DD Field posicion.ID to iPosicionID
+            
+            Get Field_Current_Value of ojugador_DD Field jugador.ID to iJugadorID
+              
+            Send Request_Clear of ojugadorposicion_DD
+            
+            Move iPosicionID    to jugadorposicion.PosicionID
+            Move iJugadorID     to jugadorposicion.JugadorID        
+            Send Request_Find   of ojugadorposicion_DD EQ jugadorposicion.File_Number 2
+            Move Found          to bFound
+            If (bFound) Begin
+                Send ShowInfoBox "Posicion ya asignada" "Fallo al asignar la posicion"
+            End
+            Else Begin
+                Send Request_Clear of oposicion_DD
+                Move iPosicionID to posicion.ID
+                Send Request_Find of oposicion_DD EQ posicion.File_Number 1
+                Move Found to bFound
+                If (bFound) ;
+                Move 2800 to jugadorposicion.PosicionID
+                Set Field_Changed_Value of ojugadorposicion_DD Field jugadorposicion.PosicionID to 5300
+                    Send Request_Save of ojugadorposicion_DD
+                    Else;
+                    Send ShowInfoBox "Posicion no encontrada"
+                    
+                    Send RefreshListFromDD of oPosicionesJugador_List
+            End
+            
+              End_Procedure
+      End_Object
 
     Object oPosicionesTotales_List is a cWebList
         Set piColumnSpan to 4
@@ -114,6 +147,9 @@ Object oJugadorPosicionSelect is a cWebView
             Set piColumnIndex to 5
             Set piColumnSpan  to 1
         Procedure OnClick
+            Send Request_Delete of ojugadorposicion_DD
+            Send RefreshListFromDD of oPosicionesJugador_List
+            
         End_Procedure
     End_Object
 
@@ -132,3 +168,4 @@ Object oJugadorPosicionSelect is a cWebView
 
 
 End_Object 
+        
