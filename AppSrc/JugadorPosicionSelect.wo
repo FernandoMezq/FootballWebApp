@@ -15,6 +15,7 @@ Use cequipoDataDictionary.dd
 Use cjugadorDataDictionary.dd
 Use cposicionDataDictionary.dd
 Use cjugadorposicionDataDictionary.dd
+Use cWebButton.pkg
 
 Object oJugadorPosicionSelect is a cWebView
     Set psCaption to "JugadorPosicionSelect"
@@ -48,15 +49,7 @@ Object oJugadorPosicionSelect is a cWebView
 
     Object oActionGroup is a cWebMenuGroup
 
-        Object oSearch is a cWebMenuItem
-            Set psCSSClass to "WebPromptMenuItem"
-            Set psCaption to "Search"
-
-            Procedure OnClick
-                Send Search of oList
-            End_Procedure
-
-        End_Object 
+        
 
         Object oNewButton is a cWebMenuItem
             Set psCSSClass to "WebClearMenuItem"
@@ -76,45 +69,64 @@ Object oJugadorPosicionSelect is a cWebView
     End_Object 
 
     Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
-        WebSet pbRender of oNewButton to True
-        WebSet pbRender of oDetailButton to True
+
+    WebSet pbRender of oNewButton to True
 
         Case Begin
-            Case (NavigateData.eNavigateType = nfFromParent)
-                // If from parent, this is a constrained drill down
-                Case Break
 
-            Case (NavigateData.eNavigateType = nfFromChild)
-                // If from child, this is a probably a parent lookup from a Zoom
-                Case Break
+        Case (NavigateData.eNavigateType = nfFromParent)
+        Case Break
 
-            Case (NavigateData.eNavigateType = nfFromMain)
-                // If from main, this is a probably a main-file lookup from a Zoom
-                WebSet pbRender of oDetailButton to False
-                Case Break
+        Case (NavigateData.eNavigateType = nfFromChild)
+        Case Break
 
-            Case Else // must be nfUndefined
-                // This may be the start of a drilldown query or this may be used for some kind of custom query.
+        Case (NavigateData.eNavigateType = nfFromMain)
+        Case Break
 
+        Case Else
         Case End
 
     End_Procedure
 
+    Object oAnadirPos_Btn is a cWebButton
+        Set psCaption to ">"
+        Set piColumnIndex to 5
+        Set piColumnSpan  to 1
+        Procedure OnClick
+        End_Procedure
+    End_Object
+
     Object oPosicionesTotales_List is a cWebList
         Set piColumnSpan to 4
         Set piColumnIndex to 0
-        Object oWebColumn1 is a cWebColumn
-            Set psCaption to "Posiciones Totales"
-            Set piWidth to 50
+        Set Server to oposicion_DD
+        Set pbServerOnRowClick to True
+        Set pbFillHeight to True
+        Object oPosicionNombre_Col is a cWebColumn
+            Entry_Item posicion.Nombre
+            Set psCaption to "Posición"
+            Set piWidth to 200
         End_Object
+    End_Object
+
+    Object oQuitarPos_Btn is a cWebButton
+            Set psCaption to "<"
+            Set piColumnIndex to 5
+            Set piColumnSpan  to 1
+        Procedure OnClick
+        End_Procedure
     End_Object
 
     Object oPosicionesJugador_List is a cWebList
         Set piColumnSpan to 4
-        Set piColumnIndex to 6
-        Object oWebColumn2 is a cWebColumn
-            Set psCaption to "Posiciones Jugador"
-            Set piWidth to 50
+        Set piColumnIndex to 7
+        Set Server to ojugadorposicion_DD
+        Set pbServerOnRowClick to True
+        Set pbFillHeight to True
+        Object oPosicionJugador_Col is a cWebColumn
+              Entry_Item posicion.Nombre
+              Set psCaption to "Posición"
+              Set piWidth to 200
         End_Object
     End_Object
 
