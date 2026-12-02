@@ -47,6 +47,10 @@ Object oJugadorPosicionSelect is a cWebView
     Set Main_DD To ojugadorposicion_DD
     Set Server  To ojugadorposicion_DD
 
+    Set piMaxWidth to 1024
+    Set piColumnCount to 12
+    
+
     Object oActionGroup is a cWebMenuGroup
 
         
@@ -67,27 +71,7 @@ Object oJugadorPosicionSelect is a cWebView
 
         End_Object 
     End_Object 
-
-    Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
-
-    WebSet pbRender of oNewButton to True
-
-        Case Begin
-
-        Case (NavigateData.eNavigateType = nfFromParent)
-        Case Break
-
-        Case (NavigateData.eNavigateType = nfFromChild)
-        Case Break
-
-        Case (NavigateData.eNavigateType = nfFromMain)
-        Case Break
-
-        Case Else
-        Case End
-
-    End_Procedure
-
+    
     Object oAnadirPos_Btn is a cWebButton
         Set psCaption to ">"
         Set piColumnIndex to 5
@@ -135,10 +119,14 @@ Object oJugadorPosicionSelect is a cWebView
         Set Server to oposicion_DD
         Set pbServerOnRowClick to True
         Set pbFillHeight to True
+        Set pbShowHeader to False
+        Set pbShowLabel to True
+        Set peLabelPosition to lpTop
+        Set psLabel to "Posiciones Totales"
         Object oPosicionNombre_Col is a cWebColumn
             Entry_Item posicion.Nombre
             Set psCaption to "Posición"
-            Set piWidth to 200
+           
         End_Object
     End_Object
 
@@ -154,18 +142,77 @@ Object oJugadorPosicionSelect is a cWebView
     End_Object
 
     Object oPosicionesJugador_List is a cWebList
+        Set Server to ojugadorposicion_DD
+        Set pbFillHeight to True
         Set piColumnSpan to 4
         Set piColumnIndex to 7
-        Set Server to ojugadorposicion_DD
         Set pbServerOnRowClick to True
-        Set pbFillHeight to True
+        Set psCSSClass to "MobileList"
+        Set piSortColumn to 0
+        Set pbShowHeader to False
+        Set psLabel to "Posiciones del jugador"
+        Set pbShowLabel to True
+        Set peLabelPosition to lpTop
         Object oPosicionJugador_Col is a cWebColumn
               Entry_Item posicion.Nombre
               Set psCaption to "Posición"
-              Set piWidth to 200
+              Set peAlign to alignLeft
         End_Object
     End_Object
 
+
+    Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
+
+        String sDesdeDondeVengo
+
+        Case Begin
+
+        Case (NavigateData.eNavigateType = nfFromParent)
+        Move "padre" to sDesdeDondeVengo
+        Case Break
+
+        Case (NavigateData.eNavigateType = nfFromChild)
+        Move "Hijo" to sDesdeDondeVengo
+        Case Break
+
+        Case (NavigateData.eNavigateType = nfFromMain)
+        Move "Hermano" to sDesdeDondeVengo
+        Case Break
+
+        Case Else
+        Case End
+        
+        Send SetHeaderCaption ("Posiciones de: " *jugador.Nombre*jugador.Apellido)
+        Send SetBreadcrumbCaption ("Sus posiciones")
+        
+        Send RefreshListFromDD of oPosicionesTotales_List
+        
+            String sRowID
+            Integer iMiTabla iMiCol
+            Move (NavigateData.SRowID) to sRowID
+            Move (NavigateData.iTable) to iMiTabla
+            Move (NavigateData.iColumn) to iMiCol
+
+    End_Procedure
+
+
+    Object oDragObjeto is a cWebDragDropFileHelper
+           Send RegisterDragSource oPosicionesTotales_List C_WebDragListRow
+           Send RegisterDragSource oPosicionesJugador_List C_WebDragListRow
+           
+           Send RegisterDropTarget oPosicionesTotales_List C_WebDropListRow
+           Send RegisterDropTarget oPosicionesJugador_List C_WebDropListRow
+        
+        Procedure OnDrop Handle hoDragSource Handle hoDropTarget WebDropPosition eDropPosition
+            Forward Send OnDrop hoDragSource hoDropTarget eDropPosition
+            
+            
+        End_Procedure
+        
+        
+        
+    End_Object
+    
 
 End_Object 
         
